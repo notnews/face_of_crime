@@ -58,7 +58,7 @@ testthat::test_that("common reference pools only years with a coded episode", {
   )
 })
 
-testthat::test_that("manuscript macro matches the single plotted NCVS reference", {
+testthat::test_that("manuscript macros distinguish declared and classified counts and match pooled references", {
   episodes <- read_episodes(episode_dir)
   sources <- read_benchmarks(raw_dir)
   shares <- estimate_shares(episodes)$aggregate
@@ -66,6 +66,13 @@ testthat::test_that("manuscript macro matches the single plotted NCVS reference"
   path <- tempfile(fileext = ".tex")
   write_macros(shares, benchmarks, episodes, path)
   macros <- readLines(path)
+  counts <- c(
+    VictimCount = "1,578", CriminalCount = "1,117",
+    VictimRaceCount = "968", CriminalRaceCount = "844",
+    VictimGenderCount = "1,116", CriminalGenderCount = "914",
+    UcrViolentBlackPct = "38.2"
+  )
+  testthat::expect_true(all(sprintf("\\newcommand{\\%s}{%s}", names(counts), counts) %in% macros))
   value <- benchmarks$share_pct[
     benchmarks$source == "ncvs_race_ethnicity" &
       benchmarks$column == "serious_violent_victimization_nh_black"

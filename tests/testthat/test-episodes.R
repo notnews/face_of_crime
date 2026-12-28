@@ -17,8 +17,15 @@ testthat::test_that("episode inputs conserve their distinct rows", {
   testthat::expect_false(episodes$is_rape[episodes$title == "Out of the Half-Light"])
   testthat::expect_false(episodes$is_rape[episodes$title == "Reparations"])
   testthat::expect_true(episodes$is_rape[episodes$title == "Comic Perversion"])
-  testthat::expect_equal(sum(duplicated(episodes[c("series", "season", "episode")])), 1L)
-  testthat::expect_equal(nrow(episode_diagnostics(episodes)), 12L)
+  testthat::expect_equal(anyDuplicated(episodes[c("series", "season", "episode")]), 0L)
+  season <- episodes[episodes$series == "SVU" & episodes$season == 4, ]
+  testthat::expect_equal(season$episode[match(c("Deception", "Lust"), season$title)], c("2", "4"))
+  discrepancies <- episode_diagnostics(episodes)
+  testthat::expect_equal(nrow(discrepancies), 12L)
+  testthat::expect_equal(anyDuplicated(discrepancies), 0L)
+  purgatory <- discrepancies[discrepancies$title == "Purgatory", ]
+  testthat::expect_equal(purgatory$role, c("victim", "victim"))
+  testthat::expect_setequal(purgatory$dimension, c("gender", "race"))
 })
 
 testthat::test_that("the transposed Mushrooms labels are assigned to their proper columns", {
