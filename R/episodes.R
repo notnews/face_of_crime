@@ -95,6 +95,10 @@ read_episodes <- function(episode_dir) {
   }
   rows$season <- as.integer(rows$season)
   rows$episode <- as.character(rows$episode)
+  # The source gives both Deception and Lust episode 4. See Peacock's listings in docs/audit.md.
+  deception <- rows$series == "SVU" & rows$season == 4 & rows$title == "Deception"
+  stopifnot(sum(deception) == 1L, rows$episode[deception] == "4")
+  rows$episode[deception] <- "2"
   rows$year <- as.integer(rows$year)
   rows$is_murder <- grepl("murder", rows$crime, ignore.case = TRUE)
   rows$is_rape <- grepl("rape", rows$crime, ignore.case = TRUE) &
@@ -119,6 +123,7 @@ episode_diagnostics <- function(rows) {
       diagnostics[[paste(role, dimension, sep = "_")]] <- data.frame(
         series = rows$series[flag], season = rows$season[flag],
         episode = rows$episode[flag], title = rows$title[flag],
+        role = rep(role, sum(flag)), dimension = rep(dimension, sum(flag)),
         declared = declared[flag], classified = classified[flag],
         stringsAsFactors = FALSE
       )

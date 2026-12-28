@@ -178,7 +178,15 @@ write_macros <- function(aggregate, benchmarks, episodes, path) {
   all <- aggregate[aggregate$crime_group == "all", ]
   total_victims <- sum(suppressWarnings(as.numeric(episodes$n_victims)), na.rm = TRUE)
   total_criminals <- sum(suppressWarnings(as.numeric(episodes$n_criminals)), na.rm = TRUE)
+  classified <- function(role, dimension) {
+    count <- sum(all$count[all$role == role & all$dimension == dimension])
+    format(count, big.mark = ",", trim = TRUE)
+  }
   macros <- c(
+    macro_line("VictimRaceCount", classified("victim", "race")),
+    macro_line("CriminalRaceCount", classified("criminal", "race")),
+    macro_line("VictimGenderCount", classified("victim", "gender")),
+    macro_line("CriminalGenderCount", classified("criminal", "gender")),
     macro_line("EpisodeCount", nrow(episodes)),
     macro_line("VictimCount", format(total_victims, big.mark = ",", trim = TRUE)),
     macro_line("CriminalCount", format(total_criminals, big.mark = ",", trim = TRUE)),
@@ -208,6 +216,7 @@ write_macros <- function(aggregate, benchmarks, episodes, path) {
   }
   macros <- c(
     macros,
+    point_macro("UcrViolentBlack", "ucr", "violent_crime_perc_black", "black"),
     point_macro("NcvsSeriousBlack", "ncvs_race_ethnicity", "serious_violent_victimization_nh_black", "black"),
     point_macro("NcvsRapeBlack", "ncvs_race_ethnicity", "rape_nh_black", "black"),
     point_macro("NcvsAssaultBlack", "ncvs_race_ethnicity", "aggravated_assault_nh_black", "black"),

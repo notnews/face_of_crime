@@ -1,13 +1,13 @@
-"series","season","episode","title","declared","classified"
-"Criminal Intent",7,"11","Purgatory",2,3
-"Original",20,"17","Four Cops Shot",3,4
-"SVU",14,"19","Born Psychopath",3,4
-"SVU",15,"13","Betrayal's Climax",3,4
-"Criminal Intent",7,"11","Purgatory",2,3
-"Original",20,"17","Four Cops Shot",3,4
-"SVU",15,"13","Betrayal's Climax",3,4
-"SVU",11,"18","Bedtime",1,2
-"SVU",12,"15","Flight",1,2
-"SVU",13,"11","Theatre Tricks",1,2
-"Criminal Intent",4,"13","Stress Position",3,4
-"SVU",4,"11","Damaged",2,3
+"series","season","episode","title","role","dimension","declared","classified"
+"Criminal Intent",7,"11","Purgatory","victim","gender",2,3
+"Original",20,"17","Four Cops Shot","victim","gender",3,4
+"SVU",14,"19","Born Psychopath","victim","gender",3,4
+"SVU",15,"13","Betrayal's Climax","victim","gender",3,4
+"Criminal Intent",7,"11","Purgatory","victim","race",2,3
+"Original",20,"17","Four Cops Shot","victim","race",3,4
+"SVU",15,"13","Betrayal's Climax","victim","race",3,4
+"SVU",11,"18","Bedtime","criminal","gender",1,2
+"SVU",12,"15","Flight","criminal","gender",1,2
+"SVU",13,"11","Theatre Tricks","criminal","gender",1,2
+"Criminal Intent",4,"13","Stress Position","criminal","race",3,4
+"SVU",4,"11","Damaged","criminal","race",2,3
